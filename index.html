@@ -133,7 +133,6 @@
     font-size: 13px;
     color: #ffe482;
   }
-  /* Admin Drawer */
   .modal-bg {
     display: none;
     position: fixed;
@@ -217,114 +216,5 @@
   <div class="countdown" id="countdown">
     <div class="cd-box"><span id="cd-d">00</span><small>Days</small></div>
     <div class="cd-box"><span id="cd-h">00</span><small>Hours</small></div>
-    <div class="cd-box"><span id="cd-m">00</span><small>Mins</small></div>
-    <div class="cd-box"><span id="cd-s">00</span><small>Secs</small></div>
-  </div>
-
-  <div class="price-banner">🎟️ Lucky Draw Ticket Price: ₹499 Only</div>
-
-  <div class="grid" id="prizeGrid"></div>
-
-  <div class="footer-pill">Sapne Pura Karne Ka Ek Moka • Ticket Price: ₹499 Only • Limited Tickets</div>
-</div>
-
-<div class="modal-bg" id="adminModal">
-  <div class="modal">
-    <h2>Admin Winner Control <button class="close-btn" onclick="closeAdmin()">×</button></h2>
-    <div id="adminControls"></div>
-    <button class="btn-reset" onclick="resetAll()">🗑️ Reset All Winners</button>
-  </div>
-</div>
-
-<script>
-const defaultPrizes = [
-  { id: 1, rank: '1st Prize', name: 'Grand Car 🚗', img: 'https://images.unsplash.com/photo-1552519507-da3b142c6e3d?w=600&auto=format&fit=crop' },
-  { id: 2, rank: '2nd Prize', name: 'Hero Splendor 🏍️', img: 'https://images.unsplash.com/photo-1558981403-c5f9899a28bc?w=600&auto=format&fit=crop' },
-  { id: 3, rank: '3rd Prize', name: 'iPhone 📱', img: 'https://images.unsplash.com/photo-1592750475338-74b7b21085ab?w=600&auto=format&fit=crop' },
-  { id: 4, rank: '4th Prize', name: '₹50,000 Cash 💵', img: 'https://images.unsplash.com/photo-1580519542036-c47de6196ba5?w=600&auto=format&fit=crop' }
-];
-
-let winners = JSON.parse(localStorage.getItem('sapne_2027_winners') || '{}');
-
-function save() { localStorage.setItem('sapne_2027_winners', JSON.stringify(winners)); }
-
-function render() {
-  const grid = document.getElementById('prizeGrid');
-  grid.innerHTML = defaultPrizes.map(p => {
-    const w = winners[p.id];
-    const revealed = w && w.revealed && w.name;
-    return `
-      <div class="card">
-        <div class="card-img-wrap">
-          <img src="${p.img}" alt="${p.name}">
-          <span class="card-rank">${p.rank}</span>
-        </div>
-        <div class="card-body">
-          <div class="prize-name">${p.name}</div>
-          <div class="winner-box ${revealed ? 'revealed' : ''}">
-            <div class="winner-label">${revealed ? '🎉 Winner Announced' : 'Result Pending'}</div>
-            <div class="winner-name">${revealed ? w.name : 'Coming Soon...'}</div>
-            ${revealed && w.ticket ? `<div class="winner-ticket">Coupon: ${w.ticket}</div>` : ''}
-          </div>
-        </div>
-      </div>`;
-  }).join('');
-}
-
-function openAdmin() {
-  const box = document.getElementById('adminControls');
-  box.innerHTML = defaultPrizes.map(p => {
-    const w = winners[p.id] || { name: '', ticket: '', revealed: false };
-    return `
-      <div class="admin-row">
-        <h4>${p.rank} — ${p.name}</h4>
-        <input id="w-name-${p.id}" placeholder="Winner Name" value="${w.name || ''}">
-        <input id="w-tkt-${p.id}" placeholder="Coupon No. (e.g. #0045)" value="${w.ticket || ''}">
-        <div class="btn-group">
-          <button class="btn-reveal" onclick="reveal(${p.id})">🎉 Reveal Winner</button>
-          <button class="btn-hide" onclick="hideWinner(${p.id})">Hide</button>
-        </div>
-      </div>`;
-  }).join('');
-  document.getElementById('adminModal').style.display = 'flex';
-}
-
-function closeAdmin() { document.getElementById('adminModal').style.display = 'none'; }
-
-function reveal(id) {
-  const name = document.getElementById(`w-name-${id}`).value.trim();
-  const ticket = document.getElementById(`w-tkt-${id}`).value.trim();
-  if (!name) return alert('Pehle winner ka naam daalein!');
-  winners[id] = let winners = {
-  1: { name: "Rahul", ticket: "", revealed: true }
-};
- { name, ticket, revealed: true };
-  save(); render(); closeAdmin();
-  if (window.confetti) confetti({ particleCount: 120, spread: 80, origin: { y: 0.6 } });
-}
-
-function hideWinner(id) {
-  if (winners[id]) winners[id].revealed = false;
-  save(); render();
-}
-
-function resetAll() {
-  if (confirm('Sabhi winners reset karein?')) {
-    winners = {}; save(); render(); closeAdmin();
-  }
-}
-
-function updateCountdown() {
-  const target = new Date('January 1, 2027 00:00:00').getTime();
-  const diff = Math.max(0, target - Date.now());
-  document.getElementById('cd-d').textContent = String(Math.floor(diff / 86400000)).padStart(2,'0');
-  document.getElementById('cd-h').textContent = String(Math.floor((diff % 86400000) / 3600000)).padStart(2,'0');
-  document.getElementById('cd-m').textContent = String(Math.floor((diff % 3600000) / 60000)).padStart(2,'0');
-  document.getElementById('cd-s').textContent = String(Math.floor((diff % 60000) / 1000)).padStart(2,'0');
-}
-setInterval(updateCountdown, 1000);
-updateCountdown();
-render();
-</script>
-</body>
-</html>
+    <div class="cd-box"><span id="cd-m
+                         
