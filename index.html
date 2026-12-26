@@ -22,13 +22,10 @@
     border-radius: 99px;
     font-size: 14px;
     margin-bottom: 12px;
-    letter-spacing: 0.5px;
   }
   h1 {
     font-size: clamp(26px, 5vw, 44px);
-    background: linear-gradient(to bottom, #fff5c0, #f5c642, #c99416);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
+    color: #f5c642;
     margin-bottom: 6px;
   }
   .subtitle { color: #e2d1f5; font-size: 17px; margin-bottom: 18px; }
@@ -58,8 +55,113 @@
     font-size: 18px;
     font-weight: 800;
     margin-bottom: 28px;
-    box-shadow: 0 0 20px rgba(245,198,66,0.35);
   }
   .grid {
-    
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 18px;
+    margin-bottom: 30px;
+  }
+  .card {
+    background: linear-gradient(160deg, rgba(66,24,112,0.9), rgba(26,8,54,0.95));
+    border: 2px solid #f5c642;
+    border-radius: 16px;
+    overflow: hidden;
+  }
+  .card-img-wrap { position: relative; height: 155px; background: #140529; }
+  .card-img-wrap img { width: 100%; height: 100%; object-fit: cover; }
+  .card-rank {
+    position: absolute; top: 10px; left: 10px;
+    background: #f5c642; color: #1a0836;
+    font-weight: 800; font-size: 12px; padding: 4px 10px; border-radius: 99px;
+  }
+  .card-body { padding: 16px 14px; }
+  .prize-name { font-size: 20px; font-weight: 800; color: #ffe482; margin-bottom: 12px; }
+  .winner-box {
+    background: rgba(255,255,255,0.06);
+    border: 1px dashed rgba(245,198,66,0.55);
+    border-radius: 10px;
+    padding: 12px 10px;
+  }
+  .winner-label { font-size: 11px; color: #cbb6e6; text-transform: uppercase; }
+  .winner-name { font-size: 18px; font-weight: 800; color: #fff; margin-top: 4px; }
+  .winner-ticket { font-size: 13px; color: #f5c642; font-weight: 700; margin-top: 2px; }
+  .footer-pill {
+    display: inline-block;
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(245,198,66,0.35);
+    padding: 8px 18px;
+    border-radius: 99px;
+    font-size: 13px;
+    color: #ffe482;
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="badge">✨ NEW YEAR 2027 MEGA LUCKY DRAW ✨</div>
+  <h1>Sapne Pura Karne Ka Ek Moka</h1>
+  <p class="subtitle">Official Result Board</p>
 
+  <div class="countdown">
+    <div class="cd-box"><span id="cd-d">00</span><small>Days</small></div>
+    <div class="cd-box"><span id="cd-h">00</span><small>Hours</small></div>
+    <div class="cd-box"><span id="cd-m">00</span><small>Mins</small></div>
+    <div class="cd-box"><span id="cd-s">00</span><small>Secs</small></div>
+  </div>
+
+  <div class="price-banner">🎟️ Lucky Draw Ticket Price: ₹499 Only</div>
+  <div class="grid" id="prizeGrid"></div>
+  <div class="footer-pill">Sapne Pura Karne Ka Ek Moka • Ticket Price: ₹499 Only • Official Result Page</div>
+</div>
+
+<script>
+const defaultPrizes = [
+  { id: 1, rank: '1st Prize', name: 'Grand Car 🚗', img: 'https://images.unsplash.com/photo-1552519507-da3b142c6e3d?w=600&auto=format&fit=crop' },
+  { id: 2, rank: '2nd Prize', name: 'Hero Splendor 🏍️', img: 'https://images.unsplash.com/photo-1558981403-c5f9899a28bc?w=600&auto=format&fit=crop' },
+  { id: 3, rank: '3rd Prize', name: 'iPhone 📱', img: 'https://images.unsplash.com/photo-1592750475338-74b7b21085ab?w=600&auto=format&fit=crop' },
+  { id: 4, rank: '4th Prize', name: '₹50,000 Cash 💵', img: 'https://images.unsplash.com/photo-1580519542036-c47de6196ba5?w=600&auto=format&fit=crop' }
+];
+
+const winners = {
+  // 1: { name: "Winner Name", ticket: "#0045" },
+  // 2: { name: "Winner Name", ticket: "#0128" },
+  // 3: { name: "Winner Name", ticket: "#0302" },
+  // 4: { name: "Winner Name", ticket: "#0890" }
+};
+
+function render() {
+  document.getElementById('prizeGrid').innerHTML = defaultPrizes.map(p => {
+    const w = winners[p.id];
+    const revealed = w && w.name;
+    return `
+      <div class="card">
+        <div class="card-img-wrap">
+          <img src="${p.img}" alt="${p.name}">
+          <span class="card-rank">${p.rank}</span>
+        </div>
+        <div class="card-body">
+          <div class="prize-name">${p.name}</div>
+          <div class="winner-box">
+            <div class="winner-label">${revealed ? '🎉 Winner Announced' : 'Result Pending'}</div>
+            <div class="winner-name">${revealed ? w.name : 'Coming Soon...'}</div>
+            ${revealed && w.ticket ? `<div class="winner-ticket">Coupon: ${w.ticket}</div>` : ''}
+          </div>
+        </div>
+      </div>`;
+  }).join('');
+}
+
+function updateCountdown() {
+  const diff = Math.max(0, new Date('January 1, 2027 00:00:00').getTime() - Date.now());
+  document.getElementById('cd-d').textContent = String(Math.floor(diff / 86400000)).padStart(2,'0');
+  document.getElementById('cd-h').textContent = String(Math.floor((diff % 86400000) / 3600000)).padStart(2,'0');
+  document.getElementById('cd-m').textContent = String(Math.floor((diff % 3600000) / 60000)).padStart(2,'0');
+  document.getElementById('cd-s').textContent = String(Math.floor((diff % 60000) / 1000)).padStart(2,'0');
+}
+setInterval(updateCountdown, 1000);
+updateCountdown();
+render();
+</script>
+</body>
+</html>
