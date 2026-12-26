@@ -295,7 +295,10 @@ function reveal(id) {
   const name = document.getElementById(`w-name-${id}`).value.trim();
   const ticket = document.getElementById(`w-tkt-${id}`).value.trim();
   if (!name) return alert('Pehle winner ka naam daalein!');
-  winners[id] = { name, ticket, revealed: true };
+  winners[id] = let winners = {
+  1: { name: "Rahul", ticket: "", revealed: true }
+};
+ { name, ticket, revealed: true };
   save(); render(); closeAdmin();
   if (window.confetti) confetti({ particleCount: 120, spread: 80, origin: { y: 0.6 } });
 }
